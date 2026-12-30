@@ -1,33 +1,48 @@
 # ignite
 
-A personal, LLM-maintained **work wiki** — packaged as a single Claude skill.
+**Turns your work into a wiki, and helps you move insights forward.**
 
-`ignite` turns the start of every work session into a ritual that compounds: on first run it sets up a small wiki for you; from then on, every session begins by reading that wiki back — recent activity, learnings, and open loops — and proposing 2–3 concrete next actions. Every session deposits what was learned; every morning starts by reading it forward.
+ignite is a skill for Claude. It reads the tools you connect, builds a linked wiki on your computer, and gives you one short page to start the day: what needs you today, what changed, where you left off and where to start.
 
-## What it does
+## What happens the first time
 
-- **First run** — asks your name, role, and where to keep the wiki, then scaffolds it (`index`, `log`, `learnings`, `open-loops`) and writes a tiny config at `~/.claude/ignite-os.json`.
-- **Every session after** — loads the wiki, surfaces the last activity + the learnings to apply today + any overdue/soon open loops, and suggests what to work on next.
-- **During the session** — appends a one-line entry to the log whenever durable work is produced, and captures corrections into learnings.
+1. **Agree.** Three questions: where your wiki is stored, what Claude can read, and what is off limits.
+2. **Demo.** You see your last 7 days on screen before anything from them is saved, and correct what's wrong.
+3. **Build.** Choose 7, 30 or 90 days. Your wiki fills up page by page: calls, decisions, open items, projects and people, all linked.
+4. **Mornings.** Get the page every day, or only when you type `ignite`.
+
+Already using the earlier ignite? Your pages stay as they are, and nothing new is read until you say yes. You'll be offered the new setup once.
 
 ## Install
 
-**Claude Code (local skill):**
+**Claude Code**
 ```
-mkdir -p ~/.claude/skills/ignite
-cp ignite/SKILL.md ~/.claude/skills/ignite/SKILL.md
+git clone https://github.com/kopeli91/ignite.git
+mkdir -p ~/.claude/skills
+cp -R ignite/ignite ~/.claude/skills/
 ```
-Then start a session with `/ignite`.
+Then type `/ignite`.
 
-**claude.ai (personal or org skill):**
-Zip the `ignite/` folder and upload it under **Settings → Capabilities → Skills**.
+**Claude app:** zip the `ignite/` folder and upload it as a skill in your settings.
 
-## Usage
+Connect the tools you want first, such as Slack, Gmail or Google Calendar. ignite works with whichever you have and tells you what it couldn't read.
 
-Type **`/ignite`** (or “start my day”). The first run walks you through ~2 minutes of setup; after that it just kicks off the session.
+## Your information
 
-## Notes
+- The wiki is plain files in a folder on your computer. You can also keep a private copy in Google Drive or a private GitHub repo.
+- ignite is instructed to only read your sources, never to send messages or change them. Claude asks for permission to use tools, and you can decline.
+- What Claude reads is processed under your own Claude account and its settings, and what it shows you, including the demo, stays in that chat's history.
+- Using it for work? Check that your employer is fine with it.
 
-- **Self-contained** — one `SKILL.md`, no hooks and no external dependencies.
-- **Config-driven** — everything derives from `~/.claude/ignite-os.json`; no hard-coded paths.
-- Works nicely alongside a local notes app (e.g. point Obsidian at the wiki folder to browse/edit it by hand).
+## Good to know
+
+- Every morning at a set time needs a paid Claude plan, connected tools and an online copy. Typing `ignite` works without them.
+- On the web you can try the 7-day demo. To build and keep a wiki, use the desktop app or Claude Code.
+- [Obsidian](https://obsidian.md) is optional. Open the wiki folder in it to browse your pages and see how they connect.
+
+## The ideas behind it
+
+- [LLM Knowledge Bases](https://x.com/karpathy/status/2039805659525644595) and the [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) by Andrej Karpathy
+- [File over app](https://stephango.com/file-over-app) by Steph Ango
+
+Inspired by their published work. Not affiliated with or endorsed by either of them.
