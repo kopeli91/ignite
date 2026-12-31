@@ -49,7 +49,7 @@ svg{width:100vw;height:100vh;display:block;font-family:'Spline Sans',system-ui,s
 button{position:fixed;right:22px;bottom:20px;font:500 16px 'Spline Sans',system-ui;color:#fff6e6;background:#0c1230;border:1px solid #6f9fd8;border-radius:10px;padding:10px 18px;cursor:pointer}
 button:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
 </style></head><body>
-<svg id="v" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Slack, email, calendar, meetings and documents flow into a well, which fills the pages of a wiki. At the end a morning page appears.">
+<svg id="v" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Slack, email, calendar, meetings, documents and other sources flow into a well, which fills the pages of a wiki. At the end a morning page appears.">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0"/><stop id="s1" offset="1"/></linearGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#7fd0ff" stop-opacity=".9"/><stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/></radialGradient>
@@ -77,7 +77,7 @@ button:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
 const $=i=>document.getElementById(i),N='http://www.w3.org/2000/svg',mk=(p,t,a,x)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.append(e);return e};
 const cl=x=>Math.min(1,Math.max(0,x)),io=x=>(x=cl(x),x*x*(3-2*x)),lerp=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k)),rgb=c=>`rgb(${c})`;
 const DEMO={days:30,storage:'Saved on your computer and in your private folder.',morning:{today:['Send Sam the budget numbers','Reply on the contract, due Friday'],changed:'Launch moved to 12 March',left:'Launch plan drafted, price still open',start:'Send Sam the budget numbers'}};
-const DS=[['Calendar',1.5,4],['Slack',3,8],['Email',5.5,10.5],['Meetings',8,13],['Documents',10.5,15],['Tasks',11.5,15.5]];
+const DS=[['Calendar',1.5,4],['Slack',3,8],['Email',5.5,10.5],['Meetings',8,13],['Documents',10.5,15],['Tasks',11.5,15.5],['Numbers',12.5,15.8]];
 const DP=[['People',14,2.5,14],['Open items',17,4.5,12],['Decisions',12,6,14],['Projects',3,7,13],['Calls',8,9,14.5],['Where things are',22,11.5,16]];
 const FO=[[5,'Launch moves to 12 March','Slack, saved in Decisions'],[8.3,'Contract reply due Friday','Email, saved in Open items'],[11.4,'Because of stock','The reason, from Monday\u2019s call, saved with the decision']];
 const LABEL={waiting:'Waiting',reading:'Reading',done:'Done',failed:'Could not read',skipped:'Skipped'},COL={waiting:'#cdbfcb',reading:'#a9dcff',done:'#a9f0c4',failed:'#ffc2a0',skipped:'#cdbfcb'};
@@ -94,7 +94,7 @@ $('d1').setAttribute('fill',rgb(lerp([24,20,48],[128,62,58],dawn)));$('d2').setA
 $('sun').setAttribute('cy',700-dawn*150);$('sun').setAttribute('opacity',dawn);$('stars').setAttribute('opacity',1-dawn);
 $('wg').setAttribute('opacity',.15+.75*k);$('water').setAttribute('opacity',.12+.88*k);
 const busy=Object.values(st.src).includes('reading');
-DS.forEach((s,i)=>{const o=S[i],z=LABEL[st.src[s[0]]]?st.src[s[0]]:'waiting',r=z=='reading';o.a+=((r?1:0)-o.a)*.08;o.q.textContent=LABEL[z];o.q.setAttribute('fill',COL[z]);o.n.setAttribute('opacity',r||z=='done'?1:.65);o.p.setAttribute('opacity',r||z=='done'?.4:.12);flow(o,t,st.exact?+r:o.a)});
+DS.forEach((s,i)=>{const o=S[i],hid=s[0]=='Numbers'&&!(s[0] in st.src);for(const x of[o.n,o.q,o.p,...o.d])x.style.display=hid?'none':'';const z=LABEL[st.src[s[0]]]?st.src[s[0]]:'waiting',r=z=='reading';o.a+=((r?1:0)-o.a)*.08;o.q.textContent=LABEL[z];o.q.setAttribute('fill',COL[z]);o.n.setAttribute('opacity',r||z=='done'?1:.65);o.p.setAttribute('opacity',r||z=='done'?.4:.12);flow(o,t,st.exact?+r:o.a)});
 DP.forEach((s,i)=>{const o=G[i],v=+st.pages[s[0]]||0;o.a+=((busy&&v?1:0)-o.a)*.08;o.v=st.exact?v:o.v+(v-o.v)*.06;if(Math.abs(v-o.v)<.5)o.v=v;o.c.textContent=Math.round(o.v)||'';o.n.setAttribute('opacity',v?1:.45);o.p.setAttribute('opacity',v?.4:.1);flow(o,t,st.exact?+(busy&&v>0):o.a)});
 const rd=k>=1;$('ti').textContent=rd?'Your wiki is ready':'Building your wiki';$('su').textContent=rd?'Claude writes it. You read it.':`Reading the last ${+info.days||30} days. Your sources are only read, never changed.`;
 $('fq').textContent=cut(st.found[0],58);$('fs').textContent=cut(st.found[1],90);$('found').setAttribute('opacity',st.found[0]?st.found[2]*(1-e):0);

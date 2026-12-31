@@ -13,7 +13,19 @@ ignite is a skill for Claude. It reads the tools you connect, builds a linked wi
 
 Already using the earlier ignite? Your pages stay as they are, and nothing new is read until you say yes. You'll be offered the new setup once.
 
-## Install
+## Point your AI to ignite
+
+Paste this into Claude Code. It installs ignite and starts the setup:
+
+```
+Point yourself to ignite: https://github.com/kopeli91/ignite
+Copy its "ignite" folder into ~/.claude/skills/. If there is already one there, ask me before replacing it.
+Then read ignite/SKILL.md and start the setup with me.
+```
+
+After that, type `/ignite` in a new chat to start your day. ignite is made for Claude and has only been tested there. The instructions are plain text files, so you can read all of them first.
+
+## Install it yourself
 
 **Claude Code**
 ```
@@ -25,12 +37,17 @@ Then type `/ignite`.
 
 **Claude app:** zip the `ignite/` folder and upload it as a skill in your settings.
 
-Connect the tools you want first, such as Slack, Gmail or Google Calendar. ignite works with whichever you have and tells you what it couldn't read.
+Connect the tools you want first. ignite works with whichever you have and tells you what it couldn't read.
+
+- **Your work:** Slack or Teams, email, calendar, meeting notes, documents, and tasks in Linear, Asana or Jira
+- **Your numbers (optional):** Google Ads, Meta Ads, BigQuery and HubSpot. You choose which numbers matter, and ignite tells you when they move.
+
+Each tool needs its own connection to Claude first. ignite uses the connections you have; it doesn't come with any.
 
 ## Your information
 
 - The wiki is plain files in a folder on your computer. You can also keep a private copy in Google Drive or a private GitHub repo.
-- ignite is instructed to only read your sources, never to send messages or change them. Claude asks for permission to use tools, and you can decline.
+- ignite is instructed to only read your sources, never to send messages or change them. That includes budgets, campaigns, tables and contacts. For ad accounts, databases and CRMs, connect with read-only access if you can. Claude asks for permission to use tools, and you can decline.
 - What Claude reads is processed under your own Claude account and its settings, and what it shows you, including the demo, stays in that chat's history.
 - Using it for work? Check that your employer is fine with it.
 

@@ -6,11 +6,12 @@ Four stages: Agree, Demo, Build, Mornings. One screen per message, one question 
 { "version": 2, "setup": "in progress", "stage": "agree-2",
   "user": { "name": "", "role": "" }, "wiki_path": "",
   "storage": { "type": "drive | github | local", "location": "" },
-  "sources": { "slack": "ok | failed | skipped" }, "off_limits": [], "corrections": [], "days": 30,
+  "sources": { "slack": "ok | failed | skipped" }, "off_limits": [],
+  "numbers": [{ "name": "", "tool": "", "where": "" }], "corrections": [], "days": 30,
   "mornings": { "type": "schedule | on demand", "time": "" } }
 ```
 
-Stages, in order: `agree-1`, `agree-2`, `agree-3`, `demo`, `days`, `build`, `mornings`. Then `"setup": "done"`.
+Stages, in order: `agree-1`, `agree-2`, `numbers` (only if they chose number tools), `agree-3`, `demo`, `days`, `build`, `mornings`. Then `"setup": "done"`.
 
 Coming from version 1: keep `user` and `wiki_path`, and never overwrite an existing page.
 
@@ -30,12 +31,15 @@ I'll turn your work into a wiki, and help you move insights forward.
   Email        │                      ├──  Decisions
   Calendar     ├──►  each source  ────┼──  Open items
   Meetings     │      read once       ├──  Projects
-  Documents  ──┘                      └──  People
+  Documents    │                      └──  People
+  Numbers*   ──┘
                                             │
                                             ▼
                                     YOUR MORNING PAGE
                                     today, what changed,
                                     where you left off
+
+  * optional: Google Ads, Meta Ads, BigQuery, HubSpot
 
   STORED     on your computer, plus a private online copy if you want
   I NEVER    send messages or change your sources
@@ -58,7 +62,29 @@ Repeat the four-stage line on every later screen, with the current stage marked 
 
 For 1 and 2, say that an online copy is what lets a morning page be ready before the laptop is open. If this is work information, say in one line that they should use an account their employer allows. Then follow `storage.md`. Default folder `~/ignite-wiki`; accept any other. If the folder already has files, don't overwrite them: ask to use it as it is or pick another name.
 
-**Question 2 of 3: what can I read?** Show the six sources from `sources.md` as a numbered table with what each is used for. "All" is a valid answer. Then test each chosen one with a small real read and show the result as ✓ or ✗ per source. A connector being listed does not mean it works. For a ✗, give the one step that would fix it, and say we can go on without it. If no source works, stop here and help connect one.
+**Question 2 of 3: what can I read?** Show this list, with "connected" or "not connected yet" after each one:
+
+```
+YOUR WORK
+  1  Slack or Teams     who is waiting on you, what you promised
+  2  Email              replies you owe, deadlines
+  3  Calendar           your calls and what is coming up
+  4  Meeting notes      what was decided, and why
+  5  Documents          what you worked on
+  6  Tasks              Linear, Asana, Jira: what is due or stuck
+
+YOUR NUMBERS (optional)
+  7  Google Ads         spend, results, cost per result
+  8  Meta Ads           spend, results, cost per result
+  9  BigQuery           the tables you name
+ 10  HubSpot            deals and stages, as totals
+```
+
+They answer with numbers, such as "1, 2, 3, 7". "All" means every connected one. Another tool of the same kind is fine too: TikTok Ads, Snowflake, Salesforce. Say that ad accounts, databases and CRMs are only read, never changed.
+
+Then test each chosen one with a small real read and show the result as ✓ or ✗ per source. A connector being listed does not mean it works. For one that isn't connected or gives a ✗, give the one step that would fix it, and say we can go on without it and add it any time with "add <source>". If no source works, stop here and help connect one.
+
+**Only if they chose number tools: which numbers matter most to you?** Suggest up to 3 from what the tools hold, such as signups, cost per signup or deals won. For each, save where it lives in `numbers`: the account and the conversion, the table and column, or the pipeline. If there is more than one account, ask which. For BigQuery, ask for the table names; don't search through everything. This is a follow-up to question 2, so don't count it as a new one.
 
 **Question 3 of 3: is anything off limits?**
 1. Private direct messages
@@ -79,7 +105,8 @@ Follow `sources.md` for the last 7 days. Show it on screen under the heading "Yo
 4. You're waiting on
 5. Decided, and why
 6. Coming up: deadlines, dates and warnings
-7. Gaps: what couldn't be read, and anything odd you ignored
+7. Your numbers: what moved, when they chose number tools
+8. Gaps: what couldn't be read, and anything odd you ignored
 
 Leave out a part that is empty. If the week was quiet, say so; don't pad it. Then ask: **"Did I get this right? Tell me what's wrong, missing or not important."** Apply the corrections and show only what changed. Save them in the settings under `corrections` right away; the build moves them to `learnings.md`.
 
@@ -108,6 +135,7 @@ Then build:
 window.IGNITE = {"days":30,"sources":{"Calendar":"done","Slack":"reading","Email":"waiting","Meetings":"failed","Documents":"waiting","Tasks":"skipped"},"pages":{"People":6,"Open items":4,"Decisions":2,"Projects":1,"Calls":0,"Where things are":3},"found":{"text":"Launch moves to 12 March","where":"Slack, saved in Decisions"},"storage":"Saved on your computer and in your private Drive folder.","done":false};
 ```
 
+- If they chose number tools, add one more source, `"Numbers"`, for all of them together. Leave it out otherwise, and the screen won't show it.
 - Source states: `waiting`, `reading`, `done`, `failed`, `skipped`. Use the true state. Counts are what is really saved.
 - `found` is one real thing just saved, in your own words, under 55 characters. Letters, numbers and simple punctuation only: never paste source text here, and no quotes, backslashes or angle brackets.
 - When finished: `"done":true` and `"morning":{"today":["…","…"],"changed":"…","left":"…","start":"…"}`, each under 40 characters. The `storage` line must be true, and names anything that could not be read.

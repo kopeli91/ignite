@@ -11,6 +11,7 @@
     ├── projects/        one page each
     ├── people/          who you work with, and on what
     ├── calls/           one page each, when there are notes
+    ├── numbers.md       the numbers that matter, only with number tools
     ├── sources.md       where things are, and how far each source was read
     ├── learnings.md     corrections, newest first
     ├── index.md         list of every page
@@ -60,6 +61,14 @@ A new decision that replaces an old one gets its own row, and the old row is mar
 `projects/<name>.md`: what it is, where it stands (with date), open items, decisions, people, links.
 `people/<name>.md`: role, projects together, what is open between you.
 `calls/<date>-<name>.md`: who, what was decided and why, who does what, how much was readable (full, notes only, partial), link.
+
+`numbers.md`, one row per number and period, newest first:
+```markdown
+# Numbers
+| Period | Number | Value | Before | Change | Why | Source |
+|---|---|---|---|---|---|---|
+```
+Add a row at most once a week per number, and when something moved. Link the decision or project behind a change. Totals only, never people's details.
 
 `sources.md`
 ```markdown
