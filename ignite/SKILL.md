@@ -51,7 +51,7 @@ Start here            one item, taken from Today
 
 ## During the session
 
-- When something is finished, decided or sent, update the open item or decision and add one log line right then.
+- **Pages first, then the log.** When something is finished, found out, decided or sent, update the page it belongs to right then: the open item, the decision, or the project page. Keep the numbers, the reason and the source link. If no page fits, create one and link it. Then add one log line that links to that page. Never leave a finding only in the log.
 - When the person corrects you, add it to `wiki/learnings.md`.
 - When asked a question, answer from the wiki first, with links to the pages.
 

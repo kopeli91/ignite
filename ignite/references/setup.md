@@ -184,5 +184,5 @@ Last, offer to add this to `~/CLAUDE.md` so other sessions know the wiki exists.
 
 ```markdown
 ## My work wiki (ignite)
-My work wiki is at `<wiki_path>`. Read its CLAUDE.md before using it. When something is finished or decided, add one line to `<wiki_path>/wiki/log.md`.
+My work wiki is at `<wiki_path>`. Read its CLAUDE.md before using it. When something is finished, found out or decided, update the page it belongs to first, with the reason and the source link. Then add one line to `<wiki_path>/wiki/log.md` that links to that page.
 ```
