@@ -1,17 +1,10 @@
 # ignite
 
-**Turns your work into a wiki, and helps you move insights forward.**
+**Sets up an LLM wiki for you, and builds it as you work.**
 
-ignite is a skill for Claude. It reads the tools you connect, builds a linked wiki on your computer, and gives you one short page to start the day: what needs you today, what changed, where you left off and where to start.
+An LLM wiki is a folder of notes that your AI writes and keeps up to date. It saves what you decided, why you decided it and what is still open, so you don't have to explain it again in every new chat.
 
-## What happens the first time
-
-1. **Agree.** Three questions: where your wiki is stored, what Claude can read, and what is off limits.
-2. **Demo.** You see your last 7 days on screen before anything from them is saved, and correct what's wrong.
-3. **Build.** Choose 7, 30 or 90 days. Your wiki fills up page by page: calls, decisions, open items, projects and people, all linked.
-4. **Mornings.** Get the page every day, or only when you type `ignite`.
-
-Already using the earlier ignite? Your pages stay as they are, and nothing new is read until you say yes. You'll be offered the new setup once.
+ignite is a skill for Claude Code. You choose a folder, and it sets up the wiki. Then you just work.
 
 ## Point your AI to ignite
 
@@ -23,43 +16,43 @@ Copy its "ignite" folder into ~/.claude/skills/. If there is already one there, 
 Then read ignite/SKILL.md and start the setup with me.
 ```
 
-After that, type `/ignite` in a new chat to start your day. ignite is made for Claude and has only been tested there. The instructions are plain text files, so you can read all of them first.
+The instructions are plain text files, so you can read all of them first.
 
 ## Install it yourself
 
-**Claude Code**
 ```
 git clone https://github.com/kopeli91/ignite.git
 mkdir -p ~/.claude/skills
-cp -R ignite/ignite ~/.claude/skills/
+[ -e ~/.claude/skills/ignite ] && echo "You already have an ignite skill. Move it out of ~/.claude/skills first, for example: mv ~/.claude/skills/ignite ~/ignite-skill-old" || cp -R ignite/ignite ~/.claude/skills/ignite
 ```
-Then type `/ignite`.
 
-**Claude app:** zip the `ignite/` folder and upload it as a skill in your settings.
+Then open a new Claude Code chat and type `/ignite`. If git says that the folder `ignite` already exists, stop and run the commands from another folder. If you use `CLAUDE_CONFIG_DIR`, use that folder instead of `~/.claude`.
 
-Connect the tools you want first. ignite works with whichever you have and tells you what it couldn't read.
+## How it works
 
-- **Your work:** Slack or Teams, email, calendar, meeting notes, documents, and tasks in Linear, Asana or Jira
-- **Your numbers (optional):** Google Ads, Meta Ads, BigQuery and HubSpot. You choose which numbers matter, and ignite tells you when they move.
+1. **Set up, once.** Choose where the wiki lives. ignite also asks to add a short note to your Claude instructions (`~/.claude/CLAUDE.md`). With it, your Claude Code chats on this computer, in any project, are told to read the wiki and save to it. You can say no. Then it only grows in chats where you type `/ignite`.
+2. **Work as usual.** When something is decided, found out or promised, Claude is told to save it on the right page and link it. Claude Code may ask for your permission before it writes to the wiki folder.
+3. **Type `/ignite`** any time to see where you left off and what is open.
 
-Each tool needs its own connection to Claude first. ignite uses the connections you have; it doesn't come with any.
+You can also say "add this to my wiki" and give it a document or call notes, or "don't save this" to keep something out.
 
 ## Your information
 
-- The wiki is plain files in a folder on your computer. You can also keep a private copy in Google Drive or a private GitHub repo.
-- ignite is instructed to only read your sources, never to send messages or change them. That includes budgets, campaigns, tables and contacts. For ad accounts, databases and CRMs, connect with read-only access if you can. Claude asks for permission to use tools, and you can decline.
-- What Claude reads is processed under your own Claude account and its settings, and what it shows you, including the demo, stays in that chat's history.
+- The wiki is plain text files in a folder on your computer. ignite doesn't upload it anywhere. If you pick a synced folder, that service copies it too.
+- ignite is told not to go through your email, Slack or other tools. It saves what comes up in your chats with Claude and what you give it.
+- It is told to leave out passwords, health, pay and personal details about other people. These are instructions, not a lock, so look at what it saves now and then.
+- It makes pages about people you work with: their role, shared projects and what is open between you.
+- What Claude reads and writes is processed under your own Claude account and its settings.
 - Using it for work? Check that your employer is fine with it.
 
-## Good to know
+## Remove it
 
-- Every morning at a set time needs a paid Claude plan, connected tools and an online copy. Typing `ignite` works without them.
-- On the web you can try the 7-day demo. To build and keep a wiki, use the desktop app or Claude Code.
-- [Obsidian](https://obsidian.md) is optional. Open the wiki folder in it to browse your pages and see how they connect.
+Say "stop ignite", or delete the "My work wiki (ignite)" note from `~/.claude/CLAUDE.md` and, if it is there, `~/CLAUDE.md`. Then delete `~/.claude/skills/ignite` and `~/.claude/ignite-os.json`. Your wiki folder stays until you delete it.
 
-## The ideas behind it
+## Used an earlier ignite?
 
-- [LLM Knowledge Bases](https://x.com/karpathy/status/2039805659525644595) and the [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) by Andrej Karpathy
-- [File over app](https://stephango.com/file-over-app) by Steph Ango
+Your pages stay as they are. The last version could read connected tools such as Slack and email; this one doesn't. If you turned on a scheduled morning page, it keeps running until you turn it off.
 
-Inspired by their published work. Not affiliated with or endorsed by either of them.
+## Credits
+
+Inspired by [Andrej Karpathy's LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) and [Steph Ango's "File over app"](https://stephango.com/file-over-app). ignite is not affiliated with or endorsed by either of them, or by Obsidian.
